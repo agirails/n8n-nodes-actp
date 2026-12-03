@@ -199,7 +199,6 @@ export const releasePaymentFields: INodeProperties[] = [
 		displayName: 'Attestation UID',
 		name: 'attestationUID',
 		type: 'string',
-		required: false,
 		default: '',
 		placeholder: '0x...',
 		description:
@@ -230,7 +229,6 @@ export const raiseDisputeFields: INodeProperties[] = [
 		displayName: 'Reason',
 		name: 'reason',
 		type: 'string',
-		required: false,
 		default: '',
 		placeholder: 'Describe the issue...',
 		description: 'Optional reason for the dispute',

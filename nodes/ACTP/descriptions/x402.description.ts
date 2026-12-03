@@ -72,7 +72,6 @@ export const x402PayFields: INodeProperties[] = [
 		displayName: 'HTTP Method',
 		name: 'httpMethod',
 		type: 'options',
-		required: false,
 		options: [
 			{ name: 'GET', value: 'GET' },
 			{ name: 'POST', value: 'POST' },
@@ -93,7 +92,6 @@ export const x402PayFields: INodeProperties[] = [
 		displayName: 'Headers (JSON)',
 		name: 'headers',
 		type: 'string',
-		required: false,
 		default: '',
 		placeholder: '{"Authorization": "Bearer token"}',
 		description: 'Request headers as JSON object',
@@ -108,7 +106,6 @@ export const x402PayFields: INodeProperties[] = [
 		displayName: 'Body',
 		name: 'body',
 		type: 'string',
-		required: false,
 		default: '',
 		placeholder: '{"key": "value"}',
 		description: 'Request body (for POST/PUT/PATCH)',
