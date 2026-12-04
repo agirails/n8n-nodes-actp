@@ -167,7 +167,6 @@ export const createTransactionFields: INodeProperties[] = [
 		displayName: 'Service Description',
 		name: 'serviceDescription',
 		type: 'string',
-		required: false,
 		default: '',
 		placeholder: 'Describe the service...',
 		description: 'Optional description of the service being purchased',
@@ -258,7 +257,6 @@ export const transitionStateFields: INodeProperties[] = [
 		displayName: 'Proof (Hex)',
 		name: 'proof',
 		type: 'string',
-		required: false,
 		default: '',
 		placeholder: '0x...',
 		description:
@@ -289,7 +287,6 @@ export const releaseEscrowFields: INodeProperties[] = [
 		displayName: 'Attestation UID',
 		name: 'attestationUID',
 		type: 'string',
-		required: false,
 		default: '',
 		placeholder: '0x...',
 		description:

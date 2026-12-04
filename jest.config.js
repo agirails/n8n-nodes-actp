@@ -23,4 +23,6 @@ module.exports = {
 	},
 	verbose: true,
 	testTimeout: 10000,
+	// Suites share the mock runtime's state, so parallel workers make results depend on timing.
+	maxWorkers: 1,
 };

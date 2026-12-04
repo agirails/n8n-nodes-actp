@@ -1,7 +1,7 @@
 name: Publish to npm
 
-# Tag-driven publish pipeline with npm provenance attestation (Apex
-# FIND-001 / FIND-007 pattern, mirroring agirails/sdk-js). Fires on
+# Tag-driven publish pipeline with npm provenance attestation (the same
+# pattern as agirails/sdk-js). Fires on
 # annotated git tags matching v*.*.* (including pre-release tags like
 # v2.5.0-beta.1). The published tarball is signed by sigstore via npm's
 # trusted-publishing OIDC flow so the npm registry can prove the build
@@ -21,23 +21,29 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    # The environment holds the release approval: the job waits for a reviewer
+    # before it can request the publishing token.
+    environment: npm
     permissions:
       contents: read
       id-token: write  # required for npm provenance via OIDC
     steps:
       # Pin all third-party actions by full-length commit SHA, not `@vN`,
-      # per the Apex audit recommendation (tj-actions/changed-files class
+      # as a guard against a compromised action tag (tj-actions/changed-files class
       # of compromise — CVE-2025-30066).
       - name: Checkout
         uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11  # v4.1.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
-      - name: Setup Node 20 with npm cache
+      # No dependency cache here: a release build must not consume a cache that
+      # another workflow run could have written.
+      - name: Setup Node 20
         uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8  # v4.0.2
         with:
           node-version: 20
-          cache: 'npm'
+          package-manager-cache: false
           registry-url: 'https://registry.npmjs.org'
 
       - name: Bump npm to 11.x (required for Trusted Publishing OIDC)
@@ -55,8 +61,13 @@ jobs:
           fi
           echo "Tag and package.json agree on version $PKG_VERSION"
 
-      - name: Install dependencies (lockfile-pinned)
-        run: npm ci
+      # Install scripts of dependencies do not run in the job that can request
+      # the publishing token.
+      - name: Install dependencies (lockfile-pinned, no install scripts)
+        run: npm ci --ignore-scripts
+
+      - name: Lint
+        run: npm run lint
 
       - name: Build
         run: npm run build
@@ -66,8 +77,6 @@ jobs:
         # DELIVERED→DISPUTED MockRuntime state-leak between describe
         # blocks in combined run). Both pass in isolation, both pre-date
         # the SDK 4.0.0 bump. Tracked as separate test-debt cleanup.
-        # Lint step intentionally omitted — n8n-nodes-actp has no eslint
-        # config yet (TODO).
         run: npm test
 
       - name: Determine dist-tag from version

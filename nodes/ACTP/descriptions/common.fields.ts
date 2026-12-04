@@ -53,7 +53,7 @@ export const amountField: INodeProperties = {
 	required: true,
 	default: '',
 	placeholder: '100',
-	description: 'Amount in USDC. Supports formats: "100", "100.50", "$100"',
+	description: 'Amount in USDC. Supports formats: "100", "100.50", "$100".',
 };
 
 /**
@@ -63,7 +63,6 @@ export const deadlineField: INodeProperties = {
 	displayName: 'Deadline',
 	name: 'deadline',
 	type: 'string',
-	required: false,
 	default: '24',
 	placeholder: '24 (hours) or +24h or +7d',
 	description:
@@ -77,7 +76,6 @@ export const disputeWindowField: INodeProperties = {
 	displayName: 'Dispute Window',
 	name: 'disputeWindow',
 	type: 'string',
-	required: false,
 	default: '2d',
 	placeholder: '2d or 48h or 172800',
 	description:
