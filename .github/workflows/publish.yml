@@ -49,7 +49,7 @@ jobs:
       - name: Bump npm to 11.x (required for Trusted Publishing OIDC)
         # Node 20 ships npm 10.x; tokenless OIDC publish + sigstore
         # provenance requires npm 11.5.1+. See npm RFC #850.
-        run: npm install -g npm@11
+        run: npm install -g --ignore-scripts npm@11.21.2
 
       - name: Verify tag matches package.json version
         run: |
